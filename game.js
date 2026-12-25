@@ -3,11 +3,14 @@
 const canvas=document.getElementById("game"),ctx=canvas.getContext("2d");
 const $=id=>document.getElementById(id);
 const ui={score:$("score"),coins:$("coins"),best:$("best"),world:$("world-tag"),power:$("power-status"),overlay:$("overlay"),title:$("panel-title"),eyebrow:$("eyebrow"),copy:$("panel-copy"),play:$("play-btn"),worldBtn:$("world-btn"),runnerBtn:$("runner-btn"),missionsBtn:$("missions-btn"),soundBtn:$("sound-btn"),missions:$("missions"),menuStats:$("menu-stats"),pause:$("pause-btn"),toast:$("toast")};
-const saveKey="bunkerMasterBrowserSaveV1",defaults={bank:0,best:0,runner:0,world:0,sound:true,missions:[false,false,false]};
+const saveKey="bunkerMasterBrowserSaveV1",defaults={bank:0,best:0,runner:0,world:0,sound:true,missions:[false,false,false],unlockedRunners:[true,false,false]};
 function loadSave(){try{return JSON.parse(localStorage.getItem(saveKey)||"{}")}catch{return {}}}
 let save={...defaults,...loadSave()};
 save.missions=Array.isArray(save.missions)&&save.missions.length===3?save.missions:defaults.missions.slice();
 save.runner=Number.isInteger(save.runner)&&save.runner>=0&&save.runner<3?save.runner:0;
+save.unlockedRunners=Array.isArray(save.unlockedRunners)&&save.unlockedRunners.length===3?save.unlockedRunners.map(Boolean):defaults.unlockedRunners.slice();
+save.unlockedRunners[0]=true;
+if(!save.unlockedRunners[save.runner])save.runner=0;
 save.world=save.world===1?1:0;
 save.bank=Math.max(0,Number(save.bank)||0);save.best=Math.max(0,Number(save.best)||0);save.sound=save.sound!==false;
 function persist(){try{localStorage.setItem(saveKey,JSON.stringify(save))}catch{}}
@@ -24,7 +27,7 @@ function showMenu(mode="menu"){state=mode;ui.overlay.classList.remove("hidden");
 function startRun(){score=0;runCoins=0;distance=0;speed=330;spawnTimer=.7;objects=[];lane=1;playerX=1;jump=slide=shield=magnet=double=invuln=0;state="run";ui.overlay.classList.add("hidden");ui.power.textContent="";beep(660,.08)}
 function endRun(){if(state!=="run")return;state="over";save.bank+=runCoins;save.best=Math.max(save.best,Math.floor(score));const achieved=[runCoins>=20,distance>=500,score>=1500];achieved.forEach((ok,i)=>{if(ok&&!save.missions[i]){save.missions[i]=true;save.bank+=missions[i].reward;notify(`Mission complete +${missions[i].reward} coins`);beep(880,.18,"triangle")}});persist();showMenu("over")}
 function toggleWorld(){world=1-world;save.world=world;persist();updateMenu();notify(world===0?"Neon Rail City":"Lost Jungle Temple")}
-function cycleRunner(){let next=(save.runner+1)%runners.length;if(next===0||save.bank>=runners[next].cost){if(next!==0)save.bank-=runners[next].cost;save.runner=next;persist();updateMenu();notify(`${runners[next].name} selected`)}else notify(`Need ${runners[next].cost-save.bank} more coins`)}
+function cycleRunner(){const next=(save.runner+1)%runners.length;if(!save.unlockedRunners[next]){const cost=runners[next].cost;if(save.bank<cost){notify(`Need ${cost-save.bank} more coins`);return}save.bank-=cost;save.unlockedRunners[next]=true}save.runner=next;persist();updateMenu();notify(`${runners[next].name} selected`)}
 function missionText(){return missions.map((m,i)=>`${save.missions[i]?"✓":"○"} ${m.name} — ${m.desc} · ${m.reward} coins ${save.missions[i]?"(DONE)":""}`).join("<br>")}
 function toggleMissions(){const open=ui.missions.classList.toggle("hidden")===false;ui.missions.innerHTML=missionText();ui.missionsBtn.textContent=open?"HIDE MISSIONS":"MISSIONS"}
 function move(dir){if(state!=="run")return;lane=clamp(lane+dir,0,2);beep(260,.035)}
