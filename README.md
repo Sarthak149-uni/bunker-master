@@ -15,6 +15,7 @@ Live site: **https://bunker-master.onrender.com**
 ## Features
 - Three-lane endless-runner loop with collision, jumping, sliding and increasing speed
 - Neon rail city and lost jungle temple worlds
+- Moving rail trains, rolling boulders, and jumpable jungle spike traps
 - Coins and shield, magnet and 2x-score power-ups
 - Three runners with coin unlocks
 - Three one-run missions and one-time rewards
@@ -22,6 +23,7 @@ Live site: **https://bunker-master.onrender.com**
 - Power-up shop with three permanent upgrade levels for longer boost durations
 - Local save for bank coins, best score, chosen world, runner and settings
 - Procedural browser sound effects
+- More detailed stylized runner outfits, train carriages, boulders, temple pillars, and rail-side scenery
 - Responsive UI and touch controls
 
 ## Development
