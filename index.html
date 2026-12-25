@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#101b2c">
+  <meta name="description" content="Bunker Master is an original endless runner. Dodge trains, escape the temple, collect coins and master both worlds.">
+  <title>Bunker Master — Endless Run</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game" aria-label="Bunker Master endless runner"></canvas>
+    <header class="hud">
+      <div class="brand">BUNKER <span>MASTER</span></div>
+      <div class="stats">
+        <div><small>SCORE</small><b id="score">0</b></div>
+        <div><small>COINS</small><b id="coins">0</b></div>
+        <div><small>BEST</small><b id="best">0</b></div>
+      </div>
+      <button id="pause-btn" class="icon-btn" aria-label="Pause">Ⅱ</button>
+    </header>
+    <div class="world-tag" id="world-tag">NEON RAIL CITY</div>
+    <div class="power-status" id="power-status"></div>
+    <section class="overlay" id="overlay">
+      <div class="panel">
+        <div class="eyebrow" id="eyebrow">THE RUN STARTS HERE</div>
+        <h1 id="panel-title">BUNKER <span>MASTER</span></h1>
+        <p id="panel-copy">Dodge the trains. Escape the temple. Become the Bunker Master.</p>
+        <div class="menu-stats" id="menu-stats"></div>
+        <div class="menu-actions">
+          <button id="play-btn" class="primary">START RUN</button>
+          <button id="world-btn" class="secondary">WORLD: CITY</button>
+          <button id="runner-btn" class="secondary">RUNNER: ROOKIE</button>
+          <button id="missions-btn" class="secondary">MISSIONS</button>
+          <button id="sound-btn" class="secondary">SOUND: ON</button>
+        </div>
+        <div id="missions" class="missions hidden"></div>
+        <p class="help">PC: ← → or A/D · Jump: ↑ / W / Space · Slide: ↓ / S · Pause: P</p>
+        <p class="help mobile-help">Mobile: swipe left/right/up/down or use the on-screen controls.</p>
+      </div>
+    </section>
+    <div class="touch-controls" id="touch-controls">
+      <button data-action="left" aria-label="Move left">◀</button>
+      <button data-action="jump" aria-label="Jump">▲</button>
+      <button data-action="slide" aria-label="Slide">▼</button>
+      <button data-action="right" aria-label="Move right">▶</button>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
