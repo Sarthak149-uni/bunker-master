@@ -18,6 +18,7 @@ Live site: **https://bunker-master.onrender.com**
 - Coins and shield, magnet and 2x-score power-ups
 - Three runners with coin unlocks
 - Three one-run missions and one-time rewards
+- Daily login reward with a consecutive-day streak bonus (stored locally)
 - Local save for bank coins, best score, chosen world, runner and settings
 - Procedural browser sound effects
 - Responsive UI and touch controls
