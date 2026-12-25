@@ -2,3 +2,4 @@
 .menu-actions button:disabled{opacity:.65;cursor:not-allowed;border-color:#ffd34e55;color:#ffe7a1}.daily{border-color:#ffd34e66;background:linear-gradient(110deg,#ffd34e20,#ff9e4212)}
 
 .shop{border-color:#8edcf266;background:linear-gradient(110deg,#8edcf21c,#8edcf208)}.shop-intro{color:#a9bfd2;font-size:11px;margin-bottom:10px}.shop-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #ffffff1c}.shop-row div{display:grid;gap:3px}.shop-row b{color:#fff}.shop-row small{color:#9db1c5;font-size:10px}.buy-upgrade{border:1px solid #ffd34e66;border-radius:9px;padding:8px 10px;background:#ffd34e18;color:#ffe7a1;font-size:10px;font-weight:900;white-space:nowrap}.buy-upgrade:disabled{opacity:.45;cursor:not-allowed}
+#world3d{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}#game{position:absolute;inset:0;z-index:0;opacity:0}
