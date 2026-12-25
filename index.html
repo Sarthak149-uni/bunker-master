@@ -1,56 +1,10 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-  <meta name="theme-color" content="#101b2c">
-  <meta name="description" content="Bunker Master is an original endless runner. Dodge trains, escape the temple, collect coins and master both worlds.">
-  <title>Bunker Master — Endless Run</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <main id="game-shell">
-    <canvas id="game" aria-label="Bunker Master endless runner"></canvas>
-    <header class="hud">
-      <div class="brand">BUNKER <span>MASTER</span></div>
-      <div class="stats">
-        <div><small>SCORE</small><b id="score">0</b></div>
-        <div><small>COINS</small><b id="coins">0</b></div>
-        <div><small>BEST</small><b id="best">0</b></div>
-      </div>
-      <button id="pause-btn" class="icon-btn" aria-label="Pause">Ⅱ</button>
-    </header>
-    <div class="world-tag" id="world-tag">NEON RAIL CITY</div>
-    <div class="power-status" id="power-status"></div>
-    <section class="overlay" id="overlay">
-      <div class="panel">
-        <div class="eyebrow" id="eyebrow">THE RUN STARTS HERE</div>
-        <h1 id="panel-title">BUNKER <span>MASTER</span></h1>
-        <p id="panel-copy">Dodge the trains. Escape the temple. Become the Bunker Master.</p>
-        <div class="menu-stats" id="menu-stats"></div>
-        <div class="menu-actions">
-          <button id="play-btn" class="primary">START RUN</button>
-          <button id="world-btn" class="secondary">WORLD: CITY</button>
-          <button id="runner-btn" class="secondary">RUNNER: ROOKIE</button>
-          <button id="missions-btn" class="secondary">MISSIONS</button>
-          <button id="shop-btn" class="secondary shop">POWER-UP SHOP</button>
-          <button id="daily-btn" class="secondary daily">DAILY REWARD</button>
-          <button id="sound-btn" class="secondary">SOUND: ON</button>
-        </div>
-        <div id="missions" class="missions hidden"></div>
-        <p class="help">PC: ← → or A/D · Jump: ↑ / W / Space · Slide: ↓ / S · Pause: P</p>
-        <p class="help mobile-help">Mobile: swipe left/right/up/down or use the on-screen controls.</p>
-      </div>
-    </section>
-    <div class="touch-controls" id="touch-controls">
-      <button data-action="left" aria-label="Move left">◀</button>
-      <button data-action="jump" aria-label="Jump">▲</button>
-      <button data-action="slide" aria-label="Slide">▼</button>
-      <button data-action="right" aria-label="Move right">▶</button>
-    </div>
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  </main>
-  <script src="game.js"></script>
-  <script type="module" src="renderer3d.js"></script>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#101b2c"><meta name="description" content="Bunker Master — a 3D adventure survival game. Explore lost facilities, recover power cells and fight hostile sentries."><title>Bunker Master — 3D Adventure Survival</title><link rel="stylesheet" href="style.css"></head>
+<body><main id="game-shell"><canvas id="game" aria-label="Bunker Master 3D adventure"></canvas>
+<header class="hud"><div class="brand">BUNKER <span>MASTER</span></div><div class="stats"><div><small>HEALTH</small><b id="score">100</b></div><div><small>CELLS</small><b id="coins">0/3</b></div><div><small>HOSTILES</small><b id="best">0/3</b></div></div><button id="pause-btn" class="icon-btn" aria-label="Pause">Ⅱ</button></header>
+<div class="world-tag" id="world-tag">SECTOR 01 · OVERGROWN RESEARCH SITE</div><div class="power-status" id="power-status">MISSION: RESTORE THE BUNKER BEACON</div>
+<div class="mission-card" id="mission-card"><b>PRIMARY OBJECTIVE</b><span id="objective">Find 3 power cells</span><small id="hint">Explore the ruins. Watch for sentry drones.</small></div>
+<div class="reticle" id="reticle">＋</div>
+<section class="overlay" id="overlay"><div class="panel"><div class="eyebrow" id="eyebrow">SURVIVE · EXPLORE · RECLAIM</div><h1 id="panel-title">BUNKER <span>MASTER</span></h1><p id="panel-copy">An abandoned research sector has gone dark. Recover its power cells, eliminate hostile sentries and reactivate the bunker beacon.</p><div class="menu-stats" id="menu-stats"><span>3 power cells</span><span>3 hostile sentries</span><span>1 extraction point</span></div><div class="menu-actions"><button id="play-btn" class="primary">ENTER SECTOR</button><button id="world-btn" class="secondary">MISSION BRIEF</button><button id="runner-btn" class="secondary">CONTROLS</button><button id="missions-btn" class="secondary">OBJECTIVES</button><button id="shop-btn" class="secondary shop">EQUIPMENT</button><button id="daily-btn" class="secondary daily">RESTART SECTOR</button><button id="sound-btn" class="secondary">SOUND: ON</button></div><div id="missions" class="missions hidden"></div><p class="help">PC: WASD move · Mouse aim · Click fire · E interact · Shift sprint · Esc pause</p><p class="help mobile-help">Mobile: left pad move · FIRE button shoot · INTERACT near objects</p></div></section>
+<div class="touch-controls adventure-controls"><div class="move-pad"><button data-action="forward">▲</button><div><button data-action="left">◀</button><button data-action="back">▼</button><button data-action="right">▶</button></div></div><div class="combat-pad"><button data-action="fire">FIRE</button><button data-action="interact">USE</button></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div></main><script src="game.js"></script><script type="module" src="renderer3d.js"></script></body></html>
