@@ -30,12 +30,11 @@ const enemies=[];
 function makeEnemy(e){const g=new THREE.Group();scene.add(g);box(.8,.9,.55,m.dark,0,1.1,0,g);sphere(.42,m.red,0,1.85,0,g);box(.58,.13,.18,m.glow,0,1.86,.36,g);for(const s of [-1,1]){cylinder(.09,.1,.65,m.metal,s*.48,.85,0,g);sphere(.13,m.red,s*.48,.5,0,g)}return g}
 const cells=[];for(let i=0;i<3;i++){const g=new THREE.Group();scene.add(g);box(.7,.85,.55,m.dark,0,.5,0,g);box(.45,.6,.12,m.glow,0,.55,.32,g);const ring=mesh(new THREE.TorusGeometry(.7,.055,8,24),m.cyan,0,.5,0,g);ring.rotation.x=Math.PI/2;cells.push(g)}
 const beacon=new THREE.Group();scene.add(beacon);cylinder(1.2,1.4,.5,m.metal,0,.25,0,beacon);cylinder(.25,.25,2.4,m.cyan,0,1.5,0,beacon);sphere(.48,m.glow,0,2.8,0,beacon);beacon.position.set(0,0,-47);
-const shots=[];
+const shotMeshes=new Map();
 function resize(){renderer.setSize(root.clientWidth,root.clientHeight,false);camera.aspect=root.clientWidth/root.clientHeight;camera.updateProjectionMatrix()}addEventListener("resize",resize);
 window.Bunker3D={render(d){const p=d.player;player.position.set(p.x,0,p.z);player.rotation.y=p.yaw||0;const moving=d.state==="play";const t=d.elapsed*10;legs[0].rotation.x=moving?Math.sin(t)*.48:0;legs[1].rotation.x=moving?-Math.sin(t)*.48:0;arms[0].rotation.x=moving?-Math.sin(t)*.32:0;arms[1].rotation.x=moving?Math.sin(t)*.32:0;
 d.enemies.forEach((e,i)=>{let g=enemies[i];if(!g){g=makeEnemy(e);enemies[i]=g}g.visible=e.alive;g.position.set(e.x,0,e.z);if(e.alive)g.rotation.y=Math.sin(d.elapsed*1.4+i)*.25});
 d.pickups.forEach((v,i)=>{const g=i<3?cells[i]:beacon;if(i<3){g.visible=!v.got;g.position.set(v.x,.25+Math.sin(d.elapsed*2+i)*.12,v.z)}else g.position.set(v.x,0,v.z)});
-for(const b of d.bullets){if(!b.__mesh){b.__mesh=sphere(.09,m.gold,b.x,1.6,b.z);shots.push(b.__mesh)}b.__mesh.position.set(b.x,1.6,b.z)}
-for(let i=shots.length-1;i>=0;i--){const obj=shots[i];if(!obj.parent){shots.splice(i,1)}} 
+const activeShots=new Set();for(const b of d.bullets){if(!b.__id)b.__id=THREE.MathUtils.generateUUID();activeShots.add(b.__id);let shot=shotMeshes.get(b.__id);if(!shot){shot=sphere(b.team==="enemy"?.13:.09,b.team==="enemy"?m.red:m.gold,b.x,1.6,b.z);shotMeshes.set(b.__id,shot)}shot.position.set(b.x,1.6,b.z)}for(const [id,shot] of shotMeshes){if(!activeShots.has(id)){scene.remove(shot);shot.geometry.dispose();shotMeshes.delete(id)}}
 const target=new THREE.Vector3(p.x*.35,2.8,p.z+7.8);camera.position.lerp(new THREE.Vector3(p.x*.55,5.2,p.z+10.5),.12);camera.lookAt(target);renderer.render(scene,camera)}};
 })();
