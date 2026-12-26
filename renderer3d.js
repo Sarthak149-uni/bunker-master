@@ -1,25 +1,33 @@
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";(()=>{"use strict";const root=document.getElementById("game-shell");let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"})}catch(e){console.error("WebGL unavailable",e);return}renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(root.clientWidth,root.clientHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.domElement.style.cssText="position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none";root.insertBefore(renderer.domElement,root.firstChild);const scene=new THREE.Scene();scene.background=new THREE.Color(0x91b6c2);scene.fog=new THREE.Fog(0x91b6c2,45,125);const camera=new THREE.PerspectiveCamera(64,root.clientWidth/root.clientHeight,.1,220);camera.position.set(0,7,12);scene.add(new THREE.HemisphereLight(0xe5f8ff,0x334337,2));const sun=new THREE.DirectionalLight(0xffedc6,2.7);sun.position.set(-12,22,10);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);const mat=(c,r=.8,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m}),M={road:mat(0x39484b),line:mat(0x9aada1),edge:mat(0xc0c6a0),green:[0x365d42,0x47734b,0x294a39].map(c=>mat(c)),trunk:mat(0x584331),rock:mat(0x69736b),crate:mat(0x96643b),metal:mat(0x53666b,.38,.55),yellow:mat(0xffcf51,.3,.2),red:mat(0xb54b39),blue:mat(0x4bc9d7,.25,.2),white:mat(0xe7e4d0),suit:mat(0xe0a64c),pants:mat(0x273943),dark:mat(0x17252a),glow:new THREE.MeshBasicMaterial({color:0x63f5e0})};function box(w,h,d,ma,x,y,z,p=scene){let o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),ma);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;p.add(o);return o}function ball(r,ma,x,y,z,p=scene){let o=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),ma);o.position.set(x,y,z);o.castShadow=true;p.add(o);return o}const road=new THREE.Group();scene.add(road);box(11,.25,230,M.road,0,-.18,-95,road);for(let x of [-5.5,5.5])box(.35,.3,230,M.edge,x,-.05,-95,road);for(let x of [-1.6,1.6])for(let i=0;i<24;i++)box(.09,.015,3.2,M.line,x,-.035,-i*9,road);const trees=[];for(let i=0;i<48;i++)for(let s of [-1,1]){let x=s*(8+Math.random()*7),z=-i*5-5,t=box(.45,4,.45,M.trunk,x,1.7,z),c=ball(1.6,M.green[i%3],x,4,z);c.scale.set(1.1,1.5,1.1);trees.push({t,c})}for(let i=0;i<16;i++){let x=(i%2?1:-1)*(7+Math.random()*4),z=-i*17-10;box(2.5,1.4,2,M.rock,x,.65,z);box(1.8,2.4,1.8,M.crate,x*1.3,1.1,z-8)}const runner=new THREE.Group();runner.rotation.y=Math.PI;scene.add(runner);
-const skin=mat(0xf2b98b,.82),skinShade=mat(0xd88e68),hairMat=mat(0x30231f,.9),eyeWhite=mat(0xffffff,.35),iris=mat(0x263b50,.28),mouthMat=mat(0x713d39),shoeMat=mat(0xf3f0e6,.65),soleMat=mat(0x25333b);
-const torso=new THREE.Mesh(new THREE.SphereGeometry(1,20,16),M.suit);torso.scale.set(.48,.64,.31);torso.position.set(0,1.58,0);torso.castShadow=true;runner.add(torso);
-const shirtFront=box(.48,.18,.045,M.yellow,0,1.72,.29,runner);
-const collar=box(.3,.12,.08,M.white,0,2.08,.02,runner);
-const neck=ball(.19,skin,0,2.12,0,runner);
-const head=ball(.49,skin,0,2.55,.02,runner);head.scale.set(1,1.08,.88);
-for(const side of [-1,1]){ball(.12,skin,side*.48,2.52,0,runner);const eye=ball(.105,eyeWhite,side*.19,2.59,.405,runner);eye.scale.set(.82,1.15,.55);ball(.052,iris,side*.19+.018,2.58,.46,runner);ball(.022,M.dark,side*.19+.018,2.58,.49,runner);const brow=box(.22,.065,.07,hairMat,side*.19,2.79,.4,runner);brow.rotation.z=side*.12;}
-const smileCurve=new THREE.QuadraticBezierCurve3(new THREE.Vector3(-.15,2.39,.438),new THREE.Vector3(0,2.31,.48),new THREE.Vector3(.15,2.39,.438));
-const smile=new THREE.Mesh(new THREE.TubeGeometry(smileCurve,12,.025,6,false),mouthMat);runner.add(smile);
-const hairCap=ball(.49,hairMat,0,2.88,-.015,runner);hairCap.scale.set(1.02,.48,.91);
-for(let i=0;i<5;i++){const tuft=new THREE.Mesh(new THREE.ConeGeometry(.16,.34,7),hairMat);tuft.position.set(-.32+i*.16,3.05+((i%2)*.05),.02);tuft.rotation.z=(i-2)*-.18;runner.add(tuft);}
+const skin=mat(0xf2b98b,.82),hairMat=mat(0x30231f,.9),eyeWhite=mat(0xffffff,.35),iris=mat(0x263b50,.28),mouthMat=mat(0x713d39),cream=mat(0xe8dfca,.88),hoodMat=mat(0xd5cbb7,.9),denim=mat(0x477b9b,.92),denimDark=mat(0x274c69),red=mat(0xc93632,.72),capShade=mat(0x8d2528),shoeMat=mat(0xece8dc,.72),soleMat=mat(0x26333a),laceMat=mat(0xf7f1dc);
+const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.39,.62,5,10),cream);torso.scale.set(1.08,1,.78);torso.position.set(0,1.58,0);torso.castShadow=true;runner.add(torso);
+const hoodieFront=box(.55,.62,.12,cream,0,1.62,.25,runner);
+const vest=new THREE.Mesh(new THREE.CapsuleGeometry(.32,.55,4,8),denim);vest.scale.set(1.15,1,.48);vest.position.set(0,1.62,.31);vest.castShadow=true;runner.add(vest);
+box(.075,.86,.035,denimDark,0,1.62,.55,runner);
+for(const side of [-1,1]){box(.19,.09,.035,laceMat,side*.2,1.84,.535,runner);box(.19,.09,.035,laceMat,side*.2,1.58,.535,runner);}
+const neck=ball(.18,skin,0,2.13,0,runner);
+const head=ball(.48,skin,0,2.55,.02,runner);head.scale.set(1,1.08,.88);
+for(const side of [-1,1]){ball(.12,skin,side*.46,2.52,0,runner);const eye=ball(.105,eyeWhite,side*.19,2.59,.405,runner);eye.scale.set(.82,1.15,.55);ball(.052,iris,side*.19+.018,2.58,.46,runner);ball(.022,M.dark,side*.19+.018,2.58,.49,runner);const brow=box(.22,.065,.07,hairMat,side*.19,2.79,.4,runner);brow.rotation.z=side*.12;}
+const smileCurve=new THREE.QuadraticBezierCurve3(new THREE.Vector3(-.15,2.39,.438),new THREE.Vector3(0,2.31,.48),new THREE.Vector3(.15,2.39,.438));runner.add(new THREE.Mesh(new THREE.TubeGeometry(smileCurve,12,.025,6,false),mouthMat));
+const hairCap=ball(.49,hairMat,0,2.88,-.015,runner);hairCap.scale.set(1.02,.4,.91);
+const capCrown=new THREE.Mesh(new THREE.SphereGeometry(.48,10,7,0,Math.PI*2,0,Math.PI*.55),red);capCrown.scale.set(1.03,.78,.95);capCrown.position.set(0,2.99,.015);capCrown.castShadow=true;runner.add(capCrown);
+const capBrim=new THREE.Mesh(new THREE.CylinderGeometry(.37,.42,.09,12,1,false,0,Math.PI),red);capBrim.rotation.x=Math.PI/2;capBrim.scale.set(1.2,1,.62);capBrim.position.set(0,2.83,.36);runner.add(capBrim);
+const capButton=ball(.055,capShade,0,3.35,0,runner);
+const hood=new THREE.Mesh(new THREE.TorusGeometry(.42,.13,8,16,Math.PI),hoodMat);hood.position.set(0,2.52,-.17);hood.rotation.y=Math.PI;hood.scale.set(1,1.2,1);runner.add(hood);
 const arms=[],legs=[];
 for(const side of [-1,1]){
  const arm=new THREE.Group();arm.position.set(side*.49,1.94,0);runner.add(arm);
- const sleeve=new THREE.Mesh(new THREE.CapsuleGeometry(.16,.48,4,8),M.suit);sleeve.position.set(0,-.29,0);sleeve.rotation.z=side*-.12;sleeve.castShadow=true;arm.add(sleeve);
- const cuff=box(.29,.12,.3,M.yellow,0,-.57,0,arm);ball(.16,skin,0,-.72,.015,arm);arms.push(arm);
+ const sleeve=new THREE.Mesh(new THREE.CapsuleGeometry(.16,.5,4,8),cream);sleeve.position.set(0,-.29,0);sleeve.rotation.z=side*-.12;sleeve.castShadow=true;arm.add(sleeve);
+ const cuff= new THREE.Mesh(new THREE.CylinderGeometry(.155,.16,.13,10),denimDark);cuff.rotation.z=Math.PI/2;cuff.position.set(0,-.56,0);arm.add(cuff);
+ ball(.16,skin,0,-.72,.015,arm);arms.push(arm);
  const leg=new THREE.Group();leg.position.set(side*.22,1.05,0);runner.add(leg);
- const trouser=new THREE.Mesh(new THREE.CapsuleGeometry(.17,.48,4,8),M.pants);trouser.position.set(0,-.31,0);trouser.castShadow=true;leg.add(trouser);
- const shoe=ball(.25,shoeMat,0,-.69,.12,leg);shoe.scale.set(1,.55,1.35);box(.38,.09,.42,soleMat,0,-.83,.13,leg);legs.push(leg);
+ const trouser=new THREE.Mesh(new THREE.CapsuleGeometry(.17,.53,4,8),M.pants);trouser.position.set(0,-.31,0);trouser.castShadow=true;leg.add(trouser);
+ const seam=box(.025,.62,.018,denimDark,side*.08,-.31,.16,leg);
+ const shoe=ball(.25,shoeMat,0,-.69,.12,leg);shoe.scale.set(1,.55,1.35);box(.38,.09,.42,soleMat,0,-.83,.13,leg);
+ for(let n=0;n<3;n++)box(.19,.025,.025,laceMat,0,-.62+n*.065,.31,leg);
+ legs.push(leg);
 }
-const belt=box(.78,.13,.36,M.dark,0,1.08,.02,runner);
+const belt=box(.78,.12,.34,denimDark,0,1.08,.02,runner);
 const characterGear=new THREE.Group();runner.add(characterGear);
 const helmet=new THREE.Mesh(new THREE.SphereGeometry(.39,16,12),mat(0x263c54,.35,.4));helmet.position.set(0,2.48,0);characterGear.add(helmet);
 const visor=box(.55,.16,.12,M.glow,0,2.78,.38,characterGear);
